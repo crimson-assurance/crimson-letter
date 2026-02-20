@@ -1,10 +1,10 @@
 <div class="container">
   <ol class="breadcrumb">
     <li class="active">Vorlagenauswahl</li>
-    <li>Empfängerauswahl</li>
+    <li>Empfaengerauswahl</li>
   </ol>
 
-  <p>Bitte wählen Sie ein Template aus:</p>
+  <p>Bitte waehlen Sie ein Template aus:</p>
 
   <form action="/recipients">
     <input type="hidden" name="contract" value="{{ contractId }}">
@@ -12,18 +12,20 @@
     <ul>
       {{# templates }}
         <li>
-          <a href="#category-{{ id }}" data-toggle="collapse">{{ name }}</a>
-          <ul id="category-{{ id }}" class="panel-collapse" role="tabpanel">
-            {{# templates }}
-              <li>
-                <input type="radio" name="template" value="{{ id }}">{{ name }}</input>
-              </li>
-            {{/ templates }}
-          </ul>
+          <details>
+            <summary>{{ name }}</summary>
+            <ul>
+              {{# templates }}
+                <li>
+                  <input type="radio" name="template" value="{{ id }}">{{ name }}</input>
+                </li>
+              {{/ templates }}
+            </ul>
+          </details>
         </li>
       {{/ templates }}
     </ul>
 
-    <input type="submit" value="Auswählen">
+    <input type="submit" value="Auswaehlen">
   </form>
 </div>

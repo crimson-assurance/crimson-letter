@@ -1,5 +1,4 @@
 const express = require('express')
-const bodyParser = require('body-parser')
 const app = express()
 const compression = require('compression')
 const letterController = require('./lib/controllers/letter')
@@ -10,7 +9,8 @@ app.set('views', './views')
 app.set('view engine', 'mustache')
 app.set('layout', 'layout')
 
-app.use(bodyParser.urlencoded({ extended: false }))
+app.use(express.urlencoded({ extended: false }))
+app.use(express.json())
 
 app.locals.postbox_url = process.env.POSTBOX_URL || 'http://localhost:9000'
 app.locals.roca_url = process.env.ROCA_URL || 'http://localhost:9400'
@@ -31,10 +31,7 @@ module.exports = app
 
 // Only run the application if it was invoked directly (e.g. not required by a test)
 if (module.parent === null) {
-  const backend = require('lasrest')
-
-  Promise.all([
-//    backend.listen(5100),
-    app.listen(process.env.PORT || 9100)
-  ]).then(() => console.log('Listening on port 9100 !'))
+  app.listen(process.env.PORT || 9100, () => {
+    console.log('Listening on port 9100!')
+  })
 }

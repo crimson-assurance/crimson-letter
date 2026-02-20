@@ -1,17 +1,15 @@
 <div class="customer-card-wrapper">
     <div class="container">
-        <article data-accordion="active" class="customer-card h-card accordion">
-            <div class="accordion-title">
-                <div class="customer-card-name">
-                    <a href="{{ partner._links.self.href }}" class="customer-card-name-link" data-pjax="active">
-                        <span class="p-name">{{ partner.honorific }} {{ partner.firstName }} {{ partner.name }}</span>
-                    </a>
-                    <span class="customer-card-flags">
-                        <a href="#" class="customer-card-flag" data-toggle="popover" data-placement="bottom" data-content="Es liegt noch keine Einverständniserklärung für den Kontakt per Telefon und E-Mail zur Akquise vor.">AQ</a>
-                        <a href="#" class="customer-card-flag" data-toggle="popover" data-placement="bottom" data-content="Großkunde">GK</a>
-                        <a href="#" class="customer-card-flag" data-toggle="popover" data-placement="bottom" data-content="Der Kunde ist Nutzer des Onlineservices Crimson.">WEB</a>
-                    </span>
-                </div>
+        <details open class="customer-card h-card">
+            <summary class="customer-card-name">
+                <a href="{{ partner._links.self.href }}" class="customer-card-name-link">
+                    <span class="p-name">{{ partner.honorific }} {{ partner.firstName }} {{ partner.name }}</span>
+                </a>
+                <span class="customer-card-flags">
+                    <a href="#" class="customer-card-flag">AQ</a>
+                    <a href="#" class="customer-card-flag">GK</a>
+                    <a href="#" class="customer-card-flag">WEB</a>
+                </span>
                 {{>portfolio_shelf}}
                 <div class="customer-card-drawer dropdown">
                     <button class="customer-card-drawer-btn dropdown-toggle" type="button" id="customer-card-drawer-btn-id" data-toggle="dropdown" data-bubble="4">
@@ -28,7 +26,7 @@
                         <li role="presentation"><a role="menuitem" tabindex="-1" href="#">Zahlungsverkehr</a></li>
                     </ul>
                 </div>
-            </div>
+            </summary>
             <div class="customer-card-details">
                 <div class="customer-card-contact">
                     <p class="p-street-address">{{ partner.address.street }}</p>
@@ -47,6 +45,6 @@
                     <p class="p-job-title">{{ partner.job }}</p>
                 </div>
             </div>
-        </article>
+        </details>
     </div>
 </div>
